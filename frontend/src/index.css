@@ -1,0 +1,180 @@
+:root {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --primary: #bb86fc;
+  --secondary: #03dac6;
+  --error: #cf6679;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --border-radius: 14px;
+  --spacing: 16px;
+}
+
+/* BODY */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+/* ROOT CONTAINER */
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* BUTTONS */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+button.primary {
+  background-color: var(--primary);
+  color: #000;
+  width: 100%;
+}
+
+button.danger {
+  background-color: var(--error);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* INPUTS */
+input, select {
+  background-color: #2c2c2c;
+  border: 1px solid #333;
+  border-radius: var(--border-radius);
+  padding: 0.8rem;
+  color: var(--text-primary);
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* GENERAL CARD (Used in Dashboard) */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 1.8rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* LOGIN CARD (Separate Style) */
+.login-card {
+  max-width: 380px;
+  margin: 120px auto;
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* DASHBOARD LAYOUT */
+.dashboard {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* PIE CHART FIX */
+.card canvas {
+  max-width: 260px !important;
+  max-height: 260px !important;
+  margin: 0 auto;
+  display: block;
+}
+
+/* EXPENSE LIST */
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #252525;
+  padding: 1rem 1.2rem;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--secondary);
+  transition: background 0.2s ease;
+}
+
+.expense-item:hover {
+  background-color: #2f2f2f;
+}
+
+.expense-details h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.expense-meta {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.expense-amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-right: 1rem;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .card canvas {
+    max-width: 220px !important;
+    max-height: 220px !important;
+  }
+}

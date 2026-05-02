@@ -1,0 +1,7 @@
+com\example\expenses\repository\ExpenseRepository.class
+com\example\expenses\ExpenseApplication.class
+com\example\expenses\controller\ExpenseController.class
+com\example\expenses\repository\UserRepository.class
+com\example\expenses\model\Expense.class
+com\example\expenses\controller\AuthController.class
+com\example\expenses\model\User.class
